@@ -1,0 +1,40 @@
+server:
+  port: 8444
+  ssl:
+    enabled: true
+    key-store: classpath:app1.local.p12
+    key-store-password: password123
+    key-store-type: PKCS12
+    key-alias: app1.local
+
+spring:
+  application:
+    name: public-oauth
+
+  datasource:
+    url: jdbc:h2:file:/home/s3/Documents/apps/springdb/db2
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+      jdbc-url: jdbc:h2:file:/home/s3/Documents/apps/springdb/db2;DB_CLOSE_ON_EXIT=FALSE;DB_CLOSE_DELAY=-1
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+
+  h2:
+    console:
+      enabled: true
+      settings:
+        web-allow-others: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://keycloak.local:8443/realms/custom_auth
+          jwk-set-uri: https://keycloak.local:8443/realms/custom_auth/protocol/openid-connect/certs
+
+debug: true
